@@ -361,6 +361,57 @@ Controller.prototype.removeItem = function(id) {
 Apart from this many test suites had repeated stuff in their tests, so I added beforeEach which saved nearly 40 lines of repeated code.
 
 ## Audit
+For comparing the performances of two sites, we need to create a base benchmark and use the same machine, configuration, and internet speed so that both of them can be compared genuinely.
 
+### Testing Environment
 
+The performance measurements of our application and competitor's application were taken on a Linux based environment on distro Arch Linux.
+
+#### System Configuration
+```sh
+                   -`                    jiren@namek 
+                  .o+`                   ----------- 
+                 `ooo/                   OS: Arch Linux x86_64 
+                `+oooo:                  Host: X556UF 1.0 
+               `+oooooo:                 Kernel: 5.3.11-arch1-1 
+               -+oooooo+:                Uptime: 11 hours, 37 mins 
+             `/:-:++oooo+:               Packages: 1278 (pacman), 1 (dpkg) 
+            `/++++/+++++++:              Shell: zsh 5.7.1 
+           `/++++++++++++++:             Resolution: 1920x1080 
+          `/+++ooooooooooooo/`           DE: GNOME 3.34.1 
+         ./ooosssso++osssssso+`          WM: Mutter 
+        .oossssso-````/ossssss+`         WM Theme: Arc-Dark 
+       -osssssso.      :ssssssso.        Theme: Materia-dark [GTK2/3] 
+      :osssssss/        osssso+++.       Icons: Papirus-Dark [GTK2/3] 
+     /ossssssss/        +ssssooo/-       Terminal: gnome-terminal 
+   `/ossssso+/:-        -:/+osssso+-     CPU: Intel i5-6200U (4) @ 2.800GHz 
+  `+sso+:-`                 `.-/+oso:    GPU: NVIDIA GeForce 930M 
+ `++:.                           `-/+/   GPU: Intel Skylake GT2 [HD Graphics 52 
+ .`                                 `/   Memory: 7288MiB / 11845MiB 
+```
+
+### Our application's performance
+
+#### Application Loding
+
+Our application loads quite faster due to small size, no network calls to fetch CSS or JS from CDN, plus it uses VanillaJS and doesn't fetch any mime or binary from the network too.
+The load tests were also done by both simulating low 3G network speeds, and online speeds. Result examples will be attached as images below later.
+
+The average results on Linux Machine are:
+- App size - 50KB
+- Load time - 167ms-238ms
+- DOMContentLoaded - 54ms
+- Memory heap allocation - 2.2MB
+
+- Page Load (Online Network)
+![Perf1](https://i.imgur.com/W4QTqJW.png)
+
+- Page Load (Slow 3G)
+![Perf2](blob:https://imgur.com/e91bbdee-9394-46b1-a400-4dd9465d5a7d)
+
+- Network (Online)
+![NetworkOnline](blob:https://imgur.com/c5acf206-aef0-4082-a65a-1b9f8cd2576c)
+
+- Network (Slow 3G)
+![Network3G](https://i.imgur.com/1E1FwE4.png)
 
