@@ -304,4 +304,63 @@ it("should remove an entry from the model", function() {
 });
 ```
 
+### 3. Optimizations
+
+The project included loops that can be optimized and logging statements that were not necessary.
+I removed and optimized them in the process.
+
+Before optimization:
+```js
+Controller.prototype.removeItem = function (id) {
+		var self = this;
+		var items;
+		self.model.read(function(data) {
+			items = data;
+		});
+
+		items.forEach(function(item) {
+			if (item.id === id) {
+				console.log("Element with ID: " + id + " has been removed.");
+			}
+		});
+
+		self.model.remove(id, function () {
+			self.view.render('removeItem', id);
+		});
+
+		self._filter();
+	};
+
+```
+
+After optimizations:
+```js
+Controller.prototype.removeItem = function(id) {
+    var self = this;
+    var items;
+    self.model.read(function(data) {
+      items = data;
+    });
+
+    // this stops as soon as element with ID is found
+    var found = items.find(function(item) {
+      return item.id === id;
+    });
+
+    if (found) {
+      // console.log("Element with ID: " + id + " has been removed.");
+      self.model.remove(id, function() {
+        self.view.render("removeItem", id);
+      });
+
+      self._filter();
+    }
+  };
+```
+
+Apart from this many test suites had repeated stuff in their tests, so I added beforeEach which saved nearly 40 lines of repeated code.
+
+## Audit
+
+
 
