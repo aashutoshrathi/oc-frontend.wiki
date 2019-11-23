@@ -98,4 +98,66 @@ test
 - `SpecRunner.html`: This is the front page that shows the results of the automated tests that were run on our project. The contents of the page depending on the tests written in the ControllerSpec.js file.
 
 
+Now moving towards the goal of the project
+## Goals
+
+### Bug Fixes
+
+There were 2 bugs that I found on analyzing the application.
+
+#### Bug 1 (Typo @ `/js/controller.js:95`)
+
+An extra `d` in function name prevented from adding new todos.
+
+Before fix:
+```js
+Controller.prototype.adddItem = function (title) {
+     var self = this;
+     if (title.trim() === '') {
+         return;
+     }
+```
+
+```js
+Controller.prototype.addItem = function(title) {
+    var self = this;
+    if (title.trim() === "") {
+      return;
+    }
+````
+
+#### Bug 2 (ID Duplication Check @ `/js/store.js:83`)
+
+The IDs generated for the new todo were not checked for uniqueness, which will lead to duplication of ID in HTML.
+
+Before fix:
+```js
+// Generate an ID
+var newId = ""; 
+var charset = "0123456789";
+for (var i = 0; i < 6; i++) {
+    newId += charset.charAt(Math.floor(Math.random() * charset.length));
+}
+```
+
+After fix:
+```js
+// Generate an ID
+var newId = "";
+var charset = "0123456789";
+let isUnique = false;
+while (!isUnique) {
+    for (var i = 0; i < 6; i++) {
+        newId += charset.charAt(Math.floor(Math.random() * charset.length));
+    }
+    isUnique = true;
+    todos.forEach(todo => {
+        if (todo.id === newId) {
+            isUnique = false;
+        }
+    });
+}
+```
+
+
 
