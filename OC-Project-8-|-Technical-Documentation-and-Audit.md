@@ -404,13 +404,13 @@ The average results on Linux Machine are:
 - Memory heap allocation - 2.2MB
 
 - Page Load (Online Network)
-![Perf1](https://i.imgur.com/W4QTqJW.png)
+![Perf1](https://i.imgur.com/HPSyvXQ.png)
 
 - Page Load (Slow 3G)
-![Perf2](blob:https://imgur.com/e91bbdee-9394-46b1-a400-4dd9465d5a7d)
+![Perf2](https://i.imgur.com/pKPeMF8.png)
 
 - Network (Online)
-![NetworkOnline](blob:https://imgur.com/c5acf206-aef0-4082-a65a-1b9f8cd2576c)
+![NetworkOnline](https://i.imgur.com/cQmUijn.png)
 
 - Network (Slow 3G)
 ![Network3G](https://i.imgur.com/1E1FwE4.png)
