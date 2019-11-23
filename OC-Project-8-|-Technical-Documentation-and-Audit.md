@@ -101,7 +101,7 @@ test
 Now moving towards the goal of the project
 ## Goals
 
-### Bug Fixes
+### 1. Bug Fixes
 
 There were 2 bugs that I found on analyzing the application.
 
@@ -159,5 +159,149 @@ while (!isUnique) {
 }
 ```
 
+### 2. Writing Tests in Jasmine
+
+The existing code base had todo comments in the code for the following tests that were to be written:
+
+- Should show entries on start-up
+```js
+it("should show entries on start-up", function() {
+    var todo = { title: "my todo" };
+    setUpModel([todo]);
+
+    subject.setView("");
+
+    expect(view.render).toHaveBeenCalledWith("showEntries", [todo]);
+});
+```
+
+- Should show active entries
+```js
+it("should show active entries", function() {
+      var todo = { title: "my todo", completed: false };
+      setUpModel([todo]);
+
+      subject.setView("#/active");
+
+      expect(model.read).toHaveBeenCalledWith(
+        { completed: false },
+        jasmine.any(Function)
+      );
+
+      expect(view.render).toHaveBeenCalledWith("showEntries", [todo]);
+});
+```
+
+- Should show completed entries
+```js
+it("should show completed entries", function() {
+      var todo = { title: "my todo", completed: true };
+      setUpModel([todo]);
+
+      subject.setView("#/completed");
+
+      expect(model.read).toHaveBeenCalledWith(
+        { completed: true },
+        jasmine.any(Function)
+      );
+
+      expect(view.render).toHaveBeenCalledWith("showEntries", [todo]);
+});
+```
+
+- Should show the content block when todos exist
+```js
+it("should show the content block when todos exists", function() {
+    setUpModel([{ title: "my todo", completed: true }]);
+
+    subject.setView("");
+
+    expect(view.render).toHaveBeenCalledWith("contentBlockVisibility", {
+      visible: true
+    });
+});
+```
+
+- Should highlight "All" filter by default
+```js
+it('should highlight "All" filter by default', function() {
+    setUpModel([]);
+
+    subject.setView("");
+
+    expect(view.render).toHaveBeenCalledWith("setFilter", "");
+});
+```
+
+- Should toggle all todos to completed
+```js
+beforeEach(function() {
+      var todos = [
+        { title: "one todo", completed: false, id: 42 },
+        { title: "another todo", completed: false, id: 43 }
+      ];
+      setUpModel(todos);
+
+      subject.setView("");
+
+      view.trigger("toggleAll", { completed: true });
+});
+
+it("should toggle all todos to completed", function() {
+    expect(model.update).toHaveBeenCalledWith(
+      42,
+      { completed: true },
+      jasmine.any(Function)
+    );
+    expect(model.update).toHaveBeenCalledWith(
+      43,
+      { completed: true },
+      jasmine.any(Function)
+    );
+});
+```
+
+- Should update the view
+```js
+it("should update the view", function() {
+    expect(view.render).toHaveBeenCalledWith("elementComplete", {
+      id: 42,
+      completed: true
+    });
+    expect(view.render).toHaveBeenCalledWith("elementComplete", {
+      id: 43,
+      completed: true
+    });
+});
+```
+
+- Should add a new todo to the model
+```js
+beforeEach(function() {
+    setUpModel([]);
+    subject.setView("");
+});
+
+it("should add a new todo to the model", function() {
+    view.trigger("newTodo", "a new todo");
+    expect(model.create).toHaveBeenCalledWith(
+      "a new todo",
+      jasmine.any(Function)
+    );
+});
+```
+
+- Should remove an entry from the model
+```js
+beforeEach(function() {
+    setUpModel([{ title: "my todo", completed: true, id: 37 }]);
+    subject.setView("");
+    view.trigger("itemRemove", { id: 37 });
+});
+
+it("should remove an entry from the model", function() {
+    expect(model.remove).toHaveBeenCalledWith(37, jasmine.any(Function));
+});
+```
 
 
