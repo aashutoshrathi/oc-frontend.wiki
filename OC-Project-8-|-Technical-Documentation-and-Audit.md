@@ -415,3 +415,9 @@ The average results on Linux Machine are:
 - Network (Slow 3G)
 ![Network3G](https://i.imgur.com/1E1FwE4.png)
 
+- Memory Allocation
+![Network3G](https://i.imgur.com/xIk6IY8.png)
+
+Our application doesn't contain any array hence the app size is already quire low i.e. 1837 KB
+
+
