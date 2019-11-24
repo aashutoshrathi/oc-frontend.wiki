@@ -392,16 +392,20 @@ The performance measurements of our application and competitor's application wer
 
 ### Our application's performance
 
-#### Application Loding
+#### Application Loading
 
 Our application loads quite faster due to small size, no network calls to fetch CSS or JS from CDN, plus it uses VanillaJS and doesn't fetch any mime or binary from the network too.
 The load tests were also done by both simulating low 3G network speeds, and online speeds. Result examples will be attached as images below later.
 
 The average results on Linux Machine are:
-- App size - 50KB
-- Load time - 167ms-238ms
-- DOMContentLoaded - 54ms
-- Memory heap allocation - 2.2MB
+
+|  Benchmark | Results  |
+|---|---|
+|  App size |  50KB |
+|  Load time |  167ms-238ms |
+|  DOMContentLoaded |  54ms |
+|Memory heap allocation | 2.2MB|
+
 
 - Page Load (Online Network)
 ![Perf1](https://i.imgur.com/HPSyvXQ.png)
@@ -418,6 +422,9 @@ The average results on Linux Machine are:
 - Memory Allocation
 ![Network3G](https://i.imgur.com/xIk6IY8.png)
 
-Our application doesn't contain any array hence the app size is already quire low i.e. 1837 KB
+Our application doesn't contain any array hence the app size is already quite low i.e. 1837 KB
+
+#### Usage Audits
+
 
 
