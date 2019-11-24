@@ -426,5 +426,52 @@ Our application doesn't contain any array hence the app size is already quite lo
 
 #### Usage Audits
 
+- All the tasks in the application were performed in 10 seconds.
+    - Scripting Time: 67ms
+    - Rendering Time: 74ms
+![allTasks](https://i.imgur.com/olhaDqo.png)
+
+
+- Application's memory usage went from 1837K to 2137K after performing all kinds of operations, which is still quite low
+The array now take 3KBs which earlier took 0KBs of memory.
+![newMem](https://i.imgur.com/KLjTFAR.png)
+
+- Adding a single todo
+    - Scripting Time: 81ms
+    - Rendering Time: 24ms 
+![oneTodo](https://i.imgur.com/8jABCYi.png)
+
+- Marking a todo as completed
+    - Scripting Time: 60ms
+    - Rendering Time: 5ms
+![markOne](https://i.imgur.com/oLFrxwm.png)
+
+Here since only small change was there in view, but scripting efforts are similar to if we add a new todo, i.e. rendering time will depend on view changes, while scripting time will remain nearly same for even heavy tasks.
+
+- Marking multiple todos as completed
+    - Scripting Time: 50ms
+    - Rendering Time: 55ms
+![multiple](https://i.imgur.com/tg0BvFY.png)
+
+Here we can see that rendring time increased nearly 11 times, as multiple todos are checked, while scripting time remained the same.
+
+- Changing all 3 views [All-Active-Completed]
+    - Scripting Time: 55ms
+    - Rendering Time: 23ms
+![switch](https://i.imgur.com/87LpALq.png)
+
+Here we see that the scripting time remains nearly the same while the rendering time is quite low even considering the complexity of operation because nothing new was introduced from the initial view, instead dom elements were removed as we change filters.
+
+- Clearing all completed Todos
+    - Scripting Time: 98ms
+    - Rendering Time: 26ms
+![switch](https://i.imgur.com/mXfVZWX.png)
+
+Here we can see that clearing all the todos which are completed is a tedious task as we have to iterate through all the todos and remove them from localStorage and this took sufficient time, while the rendering time is quite low as for the view part only a few elements were removed from the DOM.
+
+### Competitor's Application
+
+
+
 
 
