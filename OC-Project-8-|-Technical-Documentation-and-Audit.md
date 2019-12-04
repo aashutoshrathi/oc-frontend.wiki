@@ -159,6 +159,24 @@ while (!isUnique) {
 }
 ```
 
+#### Bug 3 [toggleAll button] (index.html)
+
+The toggle button wasn't active because of the missing id attribute.
+
+Before fix:
+```
+				<input class="toggle-all" type="checkbox">
+				<label for="toggle-all">Mark all as complete</label>
+```
+
+After fix:
+```
+				<input class="toggle-all" id="toggle-all" type="checkbox">
+				<label for="toggle-all">Mark all as complete</label>
+```
+
+
+
 ### 2. Writing Tests in Jasmine
 
 The existing code base had todo comments in the code for the following tests that were to be written:
